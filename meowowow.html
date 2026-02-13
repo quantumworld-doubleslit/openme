@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>System Update</title>
+<style>
+body {
+    margin: 0;
+    background: #1E90FF; /* initial blue Windows background */
+    font-family: "Courier New", monospace;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.popup {
+    background: #C0C0C0;
+    width: 90%;
+    max-width: 400px;
+    border: 3px solid #000;
+    box-shadow: 6px 6px 0px #555;
+}
+
+.titlebar {
+    background: #000080;
+    color: white;
+    padding: 6px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.content {
+    padding: 20px;
+    text-align: center;
+    font-size: 16px;
+}
+
+.buttons {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+button {
+    font-family: "Courier New", monospace;
+    font-size: 14px;
+    padding: 6px 20px;
+    margin: 5px;
+    border: 2px solid black;
+    background: #E0E0E0;
+    cursor: pointer;
+}
+
+.fullscreen-message {
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: #FFC0CB; /* light pink for good girl screen */
+    color: white;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 60px;
+    font-weight: bold;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.heart {
+    position: absolute;
+    font-size: 25px; /* slightly bigger hearts */
+    pointer-events: none;
+    animation: float 3s ease-in-out infinite alternate;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-30px) rotate(15deg); }
+    100% { transform: translateY(0px) rotate(0deg); }
+}
+</style>
+</head>
+<body>
+
+<div class="popup" id="popup">
+    <div class="titlebar">Windows System Update</div>
+    <div class="content">
+        Important Update Available:<br><br>
+        Be my Valentine?
+        <div class="buttons">
+            <button id="yesBtn">Yes</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+</div>
+
+<script>
+let yesBtn = document.getElementById("yesBtn");
+let noBtn = document.getElementById("noBtn");
+let size = 14;
+
+// No button grows Yes
+noBtn.onclick = function() {
+    size += 10;
+    yesBtn.style.fontSize = size + "px";
+
+    if (size > 80) {
+        yesBtn.style.position = "fixed";
+        yesBtn.style.top = "0";
+        yesBtn.style.left = "0";
+        yesBtn.style.width = "100%";
+        yesBtn.style.height = "100%";
+        yesBtn.style.fontSize = "80px";
+        yesBtn.innerText = "YES";
+        noBtn.style.display = "none";
+    }
+};
+
+// Yes button shows fullscreen message with hearts
+yesBtn.onclick = function() {
+    document.body.innerHTML = `
+        <div class="fullscreen-message">
+            <div>good girl ♥</div>
+        </div>
+    `;
+
+    const message = document.querySelector(".fullscreen-message");
+
+    // Create 20 hearts floating randomly
+    for (let i = 0; i < 20; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.style.color = Math.random() > 0.5 ? "pink" : "red";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.top = Math.random() * window.innerHeight + "px";
+        heart.style.fontSize = 25 + Math.random() * 10 + "px"; // bigger hearts 25-35px
+        heart.textContent = "♥";
+        heart.style.animationDuration = 2 + Math.random() * 2 + "s";
+        message.appendChild(heart);
+    }
+};
+</script>
+
+</body>
+</html>
